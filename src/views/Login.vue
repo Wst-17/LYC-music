@@ -3,12 +3,12 @@ import { getCaptchaAPI, loginAPI } from '@/api/user';
 import { ElMessage } from 'element-plus';
 import { onMounted, ref } from 'vue';
 import { useRouter } from 'vue-router';
-import TheCaptcha from '@/components/TheCaptcha.vue.vue'
+import TheCaptcha from '@/components/TheCaptcha.vue'
 const router = useRouter()
 const form = ref({
     username: '',
     password: '',
-    caches: '',
+    captcha: '',
     correctCaptcha: ''
 
 })
@@ -39,7 +39,7 @@ async function submitLogin() {
         localStorage.setItem('token', res.data.token)
         ElMessage.success('登陆成功' || res.mgs)
 
-        router.push('/Home/dash-board')
+        router.push('/home/dash-board')
     } catch (err) {
         generatorCode()
         form.value.captcha = ''
