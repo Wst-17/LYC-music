@@ -34,10 +34,15 @@ service.interceptors.request.use(
     
     // 你的后端基本都是 POST 请求，且接收 @RequestBody
     if (token && config.method === 'post') {
-      // 确保 config.data 存在
+      if(config.data instanceof FormData){
+        config.headers.token = token
+      }
+      else{
+        // 确保 config.data 存在
       config.data = config.data || {}
       // 严格按照 UserDTO 的字段名，把 token 塞进去！
       config.data.token = token 
+      }
     }
     return config
   },

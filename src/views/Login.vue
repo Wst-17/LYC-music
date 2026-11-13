@@ -26,7 +26,7 @@ async function generatorCode() {
 }
 // 提交登录
 async function submitLogin() {
-    console.log('点击了登录按钮，准备发请求！')
+    // console.log('点击了登录按钮，准备发请求！')
     if (!form.value.username || !form.value.password || !form.value.captcha) {
         ElMessage.warning('请填写完整信息')
         return
@@ -37,7 +37,7 @@ async function submitLogin() {
         const res = await loginAPI(form.value)
         // 保存Token
         localStorage.setItem('token', res.data.token)
-        ElMessage.success('登陆成功' || res.mgs)
+        ElMessage.success('登录成功' || res.mgs)
 
         router.push('/home/dash-board')
     } catch (err) {

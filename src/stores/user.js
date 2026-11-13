@@ -30,7 +30,7 @@ const headPic =computed(()=> userInfo.value?.headPic || '')
 
 // 方法
 // 保存token
-function setTokne(t){
+function setToken(t){
     token.value = t
     Tool.setLoginUser(t)
 }
@@ -60,9 +60,9 @@ try{
 }
 // 登录
 async function login(payload){
-    const res = await loginAPI()
+    const res = await loginAPI(payload)
     if(res.code===0 && res.data?.token){
-      setTokne(res.data.token)
+      setToken(res.data.token)
       userInfo.value = sanitizeUser(res.data)
       return res
     }
@@ -76,7 +76,7 @@ async function logout(){
     }catch{
 
     }
-    restState()
+    resetState()
 }
 
 // 重置token和用户信息
@@ -88,7 +88,7 @@ function resetState(){
 }
 return{
     token,userInfo,isLogin,username,headPic,
-    setTokne,fetchUserInfo,login,logout,resetState
+    setToken,fetchUserInfo,login,logout,resetState
 }
 })
 

@@ -82,7 +82,7 @@ async function removeUser(row) {
         }
     }).catch(() => {
         // 用户点击了“取消”按钮
-        ElMessage.info('已取消删除')
+        ElMessage.warning('已取消删除')
     })
 }
 // 搜索
