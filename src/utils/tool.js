@@ -10,7 +10,7 @@ getLoginUser(){
 },
 
 // 保存token（登录后成功调用）
-setLoginUser(){
+setLoginUser(token){
  return localStorage.setItem(TOKEN_KEY,token)
 },
 

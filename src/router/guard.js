@@ -16,6 +16,7 @@ console.log('进入守卫, 目标路径:', to.path)
         const res = await userstore.fetchUserInfo()
         if(!res){
             userstore.resetState()
+            console.log('token')
             return { path: '/login', query: { redirect: to.fullPath } }
         }
     }

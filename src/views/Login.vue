@@ -1,10 +1,14 @@
 <script setup>
-import { getCaptchaAPI, loginAPI } from '@/api/user';
+import { getCaptchaAPI } from '@/api/user';
 import { ElMessage } from 'element-plus';
-import { onMounted, ref } from 'vue';
-import { useRouter } from 'vue-router';
+import { onMounted, ref, nextTick } from 'vue';
+import { useRouter, useRoute } from 'vue-router';
 import TheCaptcha from '@/components/TheCaptcha.vue'
+import { useUserStore } from '@/stores/user'
+
+const userStore = useUserStore()
 const router = useRouter()
+const route = useRoute()
 const form = ref({
     username: '',
     password: '',
@@ -33,16 +37,26 @@ async function submitLogin() {
     }
     loading.value = true
     try {
-        console.log('即将发送登录请求，参数：', form.value)
-        const res = await loginAPI(form.value)
-        // 保存Token
-        localStorage.setItem('token', res.data.token)
+        // console.log('即将发送登录请求，参数：', form.value)
+        await userStore.login({
+            username: form.value.username,
+            password: form.value.password,
+            captcha: form.value.captcha,
+            correctCaptcha: form.value.correctCaptcha
+        })
         ElMessage.success('登录成功' || res.mgs)
-
-        router.push('/home/dash-board')
+        // 等待 Vue 响应式更新完毕
+        await nextTick()
+        const redirect = route.query.redirect
+        if (redirect && typeof redirect === 'string') {
+            router.replace(redirect)
+        } else {
+            router.replace('/home/dash-board')
+        }
     } catch (err) {
         generatorCode()
         form.value.captcha = ''
+        console.error("登录失败", err)
     } finally {
         loading.value = false
     }
@@ -60,13 +74,16 @@ async function submitLogin() {
                 <el-input type="text" v-model="form.username" auto-complete="off" placeholder="用户昵称"></el-input>
             </el-form-item>
             <el-form-item prop="password">
-                <el-input type="password" v-model="form.password" auto-complete="off" placeholder="用户密码"></el-input>
+                <el-input type="password" v-model="form.password" auto-complete="off" placeholder="用户密码"
+                    show-password></el-input>
             </el-form-item>
             <el-form-item prop="captcha" style="margin-bottom: 0">
-                <div style="display: flex; flex-direction: row">
-                    <el-input type="text" style="width: 65%" v-model="form.captcha" auto-complete="off"
-                        placeholder="验证码"></el-input>
-                    <TheCaptcha style="width: 30%; text-align: right" @generatorCode="generatorCode"
+                <div class="captcha-container">
+                    <el-input type="text" v-model="form.captcha" auto-complete="off" placeholder="验证码"
+                        class="captcha-input">
+                    </el-input>
+
+                    <TheCaptcha class="captcha-box" @generatorCode="generatorCode"
                         :identify-code="form.correctCaptcha" />
                 </div>
             </el-form-item>
@@ -122,5 +139,42 @@ async function submitLogin() {
 
 a {
     text-decoration: none;
+}
+
+.captcha-container {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    width: 100%;
+    margin-bottom: 10px;
+}
+
+/* 输入框占据 65%，去掉自带的边框圆角，方便和图片贴合 */
+.captcha-input {
+    flex: 0 0 65%;
+    height: 40px;
+}
+
+/* 验证码图片占据剩下的 35%，高度强制对齐 */
+:deep(.captcha-box) {
+    flex: 1;
+    height: 40px !important;
+    margin-left: 10px;
+    /* 留一点点缝隙，或者改成 0 让它们无缝拼接 */
+    cursor: pointer;
+    border-radius: 4px;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+}
+
+/* 强制内部图片/画布铺满 */
+:deep(.captcha-box img),
+:deep(.captcha-box canvas),
+:deep(.captcha-box svg) {
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: cover;
+    display: block;
 }
 </style>

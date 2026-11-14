@@ -120,6 +120,13 @@ function addPoster() {
         photo: ''
     }
 }
+// 分页点击
+const handlePageChange = (page) => {
+    // page 就是用户点击的新页码（比如 2）
+    pageParams.value.currentPage = page
+    // 拿着新的页码，重新发起请求获取第二页的数据
+    getPoster()
+}
 // 上传
 async function uploadFile(options) {
     // 浏览器原生提供的内置对象， 专门用来表单数据构建，尤其是为了文件上传而生。
@@ -151,7 +158,7 @@ onMounted(() => getPoster())
     </el-breadcrumb>
     <el-button :model="searchEntity" type="primary" :icon="Plus" class="button" @click="addPoster()">添加</el-button>
     <!-- 列表 -->
-    <el-table border style="width: 100%;" height="500" :data="tableData" v-loading="loading" highlight-current-row>
+    <el-table border style="width: 100%;" height="450" :data="tableData" v-loading="loading" highlight-current-row>
         <el-table-column width="120" label="海报编号" align="center" prop="id">
         </el-table-column>
         <el-table-column width="500" label="海报图片" align="center">
@@ -169,8 +176,9 @@ onMounted(() => getPoster())
             </template>
         </el-table-column>
     </el-table>
-    <el-pagination background layout="total, prev, pager, next" :current-page="pageParams.currentPage"
-        :page-size="pageParams.pagesize" :total="total" @current-change="handlePageChange" class="pagination" />
+    <el-pagination background layout="total,sizes, prev, pager, next" v-model:current-page="pageParams.currentPage"
+        v-model:page-size="pageParams.pagesize" :page-sizes="[5, 10, 15]" :total="total"
+        @current-change="handlePageChange" class="pagination" style="margin-top: 20px; justify-content: flex-end;" />
     <el-dialog :title="title" v-model="dialogVisible" class="dialog">
         <el-form :model="form">
             <el-form-item label="海报图片" label-width="120px">

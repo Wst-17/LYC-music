@@ -54,3 +54,11 @@ export function saveUserAPI(data){
         data:data
     })
 }
+// 获取用户总数据
+export function getUserAllAPI(){
+  return request({
+   url:'admin/user/all',
+   method:'post',
+   
+  })
+}

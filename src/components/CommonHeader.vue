@@ -6,7 +6,7 @@ import imgCloseUrl from '@/assets/img/sq.png'
 import { getLoginUserAPI, LoginOutAPI } from '@/api/user';
 import { ElMessage } from 'element-plus';
 import { useRouter } from 'vue-router';
-
+import { useUserStore } from '@/stores/user';
 const router = useRouter()
 const layoutStore = UseLayoutStore()
 // 读取：layoutStore.isCollapse
@@ -17,29 +17,20 @@ const loginUser = ref({
   headPic: '',
   username: ''
 })
-onMounted(() => getLoginUser())
+const userStore = useUserStore()
 
-async function getLoginUser() {
+const loginuser = userStore.userInfo
 
-  try {
-    const res = await getLoginUserAPI()
-    if (res.code === 0) {
-      if (res.data) {
-        loginUser.value = res.data
-      } else {
-        ElMessage.error(res.msg || '请先登录')
-        router.push("/login")
-      }
-    }
-  } catch (err) {
-    console.error('获取用户信息失败', err)
+onMounted(() => {
+  if (!userStore.userInfo) {
+    userStore.fetchUserInfo()
   }
-}
+})
 async function logout() {
   try {
     const res = await LoginOutAPI()
     if (res.code === 0) {
-      localStorage.removeItem('token')
+      userStore.resetState()
       ElMessage.success('退出成功' || res.mgs)
       router.push("/login")
     }
@@ -49,7 +40,12 @@ async function logout() {
 }
 const filterPhoto = (img) => {
   if (!img) return ''
-  return import.meta.env.VITE_APP_URL + "/photo/view?filename=" + img
+  // 如果是 http 或 https 开头的完整图片链接，直接返回
+  if (img.startsWith('http://') || img.startsWith('https://')) {
+    return img
+  }
+  // 否则才拼成后端的下载路径
+  return `${import.meta.env.VITE_APP_URL}/photo/view?filename=${img}`
 }
 </script>
 <template>
@@ -63,7 +59,7 @@ const filterPhoto = (img) => {
         <span class="el-dropdown-link">
           <img :src="filterPhoto(loginUser.headPic)" class="user" />
         </span>
-        <span style="padding-left: 10px">{{ loginUser.username }}</span>
+        <span style="padding-left: 10px">{{ loginUser.username || '管理员' }}</span>
       </template>
       <el-menu-item index="2-1" @click="logout">退出登录</el-menu-item>
     </el-sub-menu>

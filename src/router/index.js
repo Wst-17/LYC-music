@@ -35,6 +35,14 @@ const routes = [
           loginRequire: true,
         },
       },
+      {
+        path:'music-menu-list',
+        name:'music-menu-list',
+        component:()=>import('@/views/musicMenu/MusicMenu.vue'),
+        meta:{
+          loginRequire:true,
+        }
+      }
     ],
   },
   {
