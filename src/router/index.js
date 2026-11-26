@@ -2,6 +2,7 @@ import { createRouter, createWebHistory } from 'vue-router'
 import { setupRouterGuard } from './guard'
 import { useUserStore } from '@/stores/user'
 import { setUnauthorizedHandler } from '@/utils/request' 
+import component from 'element-plus/es/components/tree-select/src/tree-select-option.mjs'
 const routes = [
   {
     path: '/home',
@@ -39,6 +40,42 @@ const routes = [
         path:'music-menu-list',
         name:'music-menu-list',
         component:()=>import('@/views/musicMenu/MusicMenu.vue'),
+        meta:{
+          loginRequire:true,
+        }
+      },
+      {
+        path:'music-list',
+        name:'music-list',
+        component:()=>import('@/views/music/MusicList.vue'),
+        meta:{
+          loginRequire:true,
+        }
+      },{
+        path:'album-list',
+        name:'album-list',
+        component:()=>import('@/views/album/albumList.vue'),
+        meta:{
+          loginRequire:true,
+        }
+      },{
+        path:'album-category-list',
+        name:'album-category-list',
+        component:()=>import('@/views/album/albumCategory.vue'),
+        meta:{
+          loginRequire:true,
+        }
+      },{
+        path:'singer-list',
+        name:'singer-list',
+        component:()=>import('@/views/singer/singerList.vue'),
+        meta:{
+          loginRequire:true,
+        }
+      },{
+        path:'comment-list',
+        name:'comment-list',
+        component:()=>import('@/views/comment/commentList.vue'),
         meta:{
           loginRequire:true,
         }

@@ -9,58 +9,59 @@ export function getMusictotalAPI(){
     })
 }
 
-// 获取分页歌单数据
-export function getMusicMenuAPI(data){
+// 获取分页音乐数据
+export function getMusicListAPI(data){
     return request({
-        url:'/admin/music/menu/list',
+        url:'/admin/music/list',
         method:'post',
         data:data
     })
 }
-// 获取音乐总数
-export function GetMusicAllAPI(){
+// 上传音乐
+export function upLoadMusicAPI(data){
     return request({
-        url:'/admin/music/all',
-        method:'post'
-    })
-}
-// 保存歌单数据
-export function saveMusicmenuAPI(data){
-    return request({
-        url:'/admin/music/menu/save',
+        url:'music/upload',
         method:'post',
         data:data
     })
 }
-// 删除歌单
-export function removeMusicMenuAPI(data){
+// 保存音乐
+ export function saveMusicAPI(data){
     return request({
-        url:'admin/music/menu/remove',
+        url:'/admin/music/save',
+        method:'post',
+        data:data
+    })
+ }
+//  删除音乐
+export function removeMuiscAPI(data){
+    return request({
+        url:'/admin/music/remove',
         method:'post',
         data:data
     })
 }
-// 通过歌单id获取音乐数据
-export function getByMusicMenuIdAPI(data){
+// 获取歌词列表
+export function getMusicLyricsListAPI(data){
     return request({
-        url:'/admin/music/getByMusicMenuId',
+        url:'/admin/lyrics/list',
         method:'post',
         data:data
     })
 }
-// 移除歌单详情数据
-export function removeMenuItemAPI(data){
+// 保存歌词
+ export function saveMusicLyriscAPI(data){
     return request({
-        url:'admin/music/menu/removeItem',
+        url:'/admin/lyrics/save',
         method:'post',
         data:data
     })
-}
-// 添加音乐到歌单
-export function addMusicToMenuAPI(data){
+ }
+//  删除歌词
+ export function removeMusicLyriscAPI(data){
     return request({
-        url:'admin/music/menu/add',
+        url:'/admin/lyrics/remove',
         method:'post',
         data:data
     })
-}
+ }

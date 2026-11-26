@@ -1,9 +1,9 @@
 <script setup>
-import { onMounted, ref } from 'vue'
+import { onMounted } from 'vue'
 import { UseLayoutStore } from '@/stores/layout';
 import imgShowUrl from '@/assets/img/show.png'
 import imgCloseUrl from '@/assets/img/sq.png'
-import { getLoginUserAPI, LoginOutAPI } from '@/api/user';
+import { LoginOutAPI } from '@/api/user';
 import { ElMessage } from 'element-plus';
 import { useRouter } from 'vue-router';
 import { useUserStore } from '@/stores/user';
@@ -13,10 +13,6 @@ const layoutStore = UseLayoutStore()
 // 切换：layoutStore.toggle()
 const imgshow = imgShowUrl
 const imgclose = imgCloseUrl
-const loginUser = ref({
-  headPic: '',
-  username: ''
-})
 const userStore = useUserStore()
 
 const loginuser = userStore.userInfo
@@ -56,10 +52,8 @@ const filterPhoto = (img) => {
     </el-button>
     <el-sub-menu index="2" class="submenu">
       <template #title>
-        <span class="el-dropdown-link">
-          <img :src="filterPhoto(loginUser.headPic)" class="user" />
-        </span>
-        <span style="padding-left: 10px">{{ loginUser.username || '管理员' }}</span>
+        <img :src="filterPhoto(loginuser.headPic)" class="user" />
+        <span style="padding-left: 10px">{{ loginuser.username || '管理员' }}</span>
       </template>
       <el-menu-item index="2-1" @click="logout">退出登录</el-menu-item>
     </el-sub-menu>
@@ -89,7 +83,6 @@ const filterPhoto = (img) => {
   /* 核心魔法：自动把元素推到最右边 */
 }
 
-/* 去掉原来的 float: right 和绝对定位 */
 .button-img {
   height: 60px;
   background-color: transparent;
@@ -100,16 +93,14 @@ const filterPhoto = (img) => {
   align-items: center;
 }
 
-.show-img {
-  width: 26px;
-  height: 26px;
-
-}
-
-
 .user {
   width: 40px;
   height: 40px;
   border-radius: 50%;
+}
+
+:deep(.el-sub-menu__title) {
+  display: flex;
+  align-items: center;
 }
 </style>

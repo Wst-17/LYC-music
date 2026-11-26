@@ -1,5 +1,5 @@
 <script setup>
-import { addMusicToMenuAPI, getByMusicMenuIdAPI, GetMusicAllAPI, getMusicMenuAPI, removeMenuItemAPI, removeMusicMenuAPI, saveMusicmenuAPI } from '@/api/music'
+import { addMusicToMenuAPI, getByMusicMenuIdAPI, GetMusicAllAPI, getMusicMenuAPI, removeMenuItemAPI, removeMusicMenuAPI, saveMusicmenuAPI } from '@/api/musicMenu'
 import { upLoadPhotoAPI } from '@/api/poster'
 import { getUserAllAPI } from '@/api/user'
 import { Delete, EditPen, Plus, Search, View } from '@element-plus/icons-vue'
@@ -276,7 +276,8 @@ onMounted(() => {
         <el-table-column label="歌单所属用户昵称" width="160px" align="center" prop="username"></el-table-column>
         <el-table-column label="歌单所属用户头像" width="150px" align="center">
             <template #default="{ row }">
-                <img :src="filterPhotoList(row.headPic)" alt="" style="width: 120px; height: 80px; object-fit: cover">
+                <img :src="filterPhotoList(row.headPic)" alt="" style="width: 120px; height: 80px; object-fit: cover"
+                    :preview-src-list="filterPhotoList(row.coverPhoto)">
             </template>
         </el-table-column>
         <el-table-column label="创建时间" width="120px" align="center" prop="createTime"></el-table-column>
